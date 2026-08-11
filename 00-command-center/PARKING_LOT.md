@@ -107,6 +107,18 @@ Each entry follows this structure:
 
 ---
 
+### Odysseus (Self-Hosted AI Workspace — Architecture Reference)
+- Repo: https://github.com/odysseus-dev/odysseus
+- Scouted: 2026-08-06
+- Proposes: either self-host Odysseus on the Mac Mini as the studio's AI workspace (chat + email + calendar + local models + deep research in one stack), or mine it as a reference architecture for studio capabilities (MCP integration, agent memory, local model serving, deep research pipeline)
+- Problem claimed: the studio has no unified AI workspace; tools are scattered across separate sessions and services; self-hosting would give the studio a private, controllable environment that compounds with agent workflows
+- Evidence needed: Mac Mini setup session complete + one week of daily use to confirm it replaces enough friction points to justify the operational overhead; or one specific studio capability (deep research, local models) where Odysseus's implementation is materially better than what we have
+- Hard constraint: AGPL-3.0 license -- any code incorporated into a shipped product must be open-sourced; personal/internal studio use is fine; never pull Odysseus code into Tulboxx, Throttled Up, or any commercial product
+- Why not now: 1,033 open issues, solo dev, 2 months old -- watch it for 3 months before committing to it as infrastructure
+- Parked: 2026-08-06
+
+---
+
 ## Graduated Entries
 
 _(none yet -- entries move here when they earn their way into the architecture)_

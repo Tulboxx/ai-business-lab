@@ -469,6 +469,38 @@ Max possible: 60
 
 ---
 
+### 2026-08-10 — Lead Engineer (ADR-0003: Context and Token Architecture)
+
+**Claimed:** Write ADR-0003 encoding the context and token architecture principles developed in three August 2026 architectural discussions with Ryan and Chief Architect (ChatGPT).
+
+**Definition of Done:** ADR-0003 exists in `10-architecture/` with all six layers defined, implementation phases sequenced, computer role split documented, and Anthropic-verified pricing and cache specs incorporated.
+
+**What I did:**
+- Read existing ADRs (0001, 0002), Architecture Freeze v1, and Operating Principles to understand the frozen structure and principle admission requirements
+- Forked a research agent to verify Anthropic's prompt caching specs, model pricing, and context management guidance (August 2026 actuals)
+- Wrote ADR-0003 covering: six optimization layers (deterministic lookup, durable session memory, session lifecycle, context injection, local knowledge services, model routing), implementation phases A-D, three-machine role split (Mac Mini = Knowledge Server, Intel = Production Worker, M5 Pro = Operator Station), and the engineering rule "Every token sent to an LLM must justify its existence"
+- Updated the ADR with verified Anthropic numbers: cache read = 0.1x price (90% savings), cache write = 1.25x (5-min) or 2.0x (1-hr), minimum cacheable block = 1,024 tokens, context rot warning, /doctor command existence
+
+**What I did NOT do and why:** Did not implement Phase B (knowledge service) or Phase C (context builder) -- Operating Principle 13 requires a workflow to demonstrate repeatable value before building infrastructure. Phase A (handoff format extension) requires no infrastructure and can start immediately. Did not extend AGENTS.md trail format yet -- flagged below as a Needs Ryan action since it changes the frozen trail contract.
+
+**Files touched:**
+- `10-architecture/ADR-0003-context-and-token-architecture.md` (created)
+- `00-command-center/NEXT_ACTIONS.md` (this entry)
+
+**Stop condition:** None. ADR is complete and ready for Ryan review.
+
+**Next session primer:**
+1. Read `10-architecture/ADR-0003-context-and-token-architecture.md`
+2. Read `AGENTS.md` trail format
+3. Proceed with Phase A -- extend trail format to include next session primer block
+
+**Needs Ryan:**
+- [ ] Review and approve ADR-0003 (or request amendments)
+- [ ] Decide: extend trail format in AGENTS.md to require "Next session primer" block (Phase A -- no infrastructure, just a doc change)
+- [ ] Decide: when to schedule the Mac Mini activation session to begin Phase B (knowledge service build)
+
+---
+
 ### 2026-07-10 — Chief of Staff + Lead Engineer (Architectural Discussion Session)
 
 **Claimed:** No build work. Architectural discussion with Ryan and ChatGPT (Chief Architect) on Phase 2 direction — throughput, prospect generation, and capability classification.
